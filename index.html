@@ -428,8 +428,10 @@
         @media (max-width: 640px) {
             html { font-size: 15px; }
             nav { padding: 0.8rem 1.2rem; }
-            nav .links { gap: 1rem; }
-            nav .links a { font-size: 0.75rem; }
+            nav .name { white-space: nowrap; margin-right: 1rem; }
+            nav .links { gap: 0.3rem 0.9rem; flex-wrap: wrap; justify-content: flex-end; }
+            nav .links a { font-size: 0.72rem; white-space: nowrap; line-height: 1.5; }
+            .hero-banner { margin-top: 64px; }
             .hero-banner { height: 35vh; min-height: 220px; }
             .hero { padding: 2rem 1.2rem 3rem; }
             .hero h1 { font-size: 2rem; }
