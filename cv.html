@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ari Ramos — CV</title>
+    <meta name="description" content="CV of Ariana Ramos: independent researcher working between AI interpretability, living systems and contemplative practice. PhD in electrical engineering, KU Leuven.">
+    <meta name="author" content="Ari Ramos">
+    <meta property="og:title" content="Ari Ramos — CV">
+    <meta property="og:description" content="Independent researcher working between AI interpretability, living systems and contemplative practice.">
+    <meta property="og:type" content="profile">
+    <meta property="og:image" content="assets/hero-mountains.png">
+    <link rel="icon" href="assets/favicon.ico">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0a0e17;
+            --bg-raised: #111827;
+            --bg-card: #161f32;
+            --text: #c8d1e0;
+            --text-bright: #e8edf5;
+            --text-dim: #6b7a94;
+            --accent: #d4a054;
+            --accent-dim: rgba(212, 160, 84, 0.15);
+            --rule: rgba(200, 209, 224, 0.08);
+            --serif: 'Source Serif 4', Georgia, serif;
+            --sans: 'Inter', -apple-system, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; font-size: 17px; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+        a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(212, 160, 84, 0.3); transition: border-color 0.2s; }
+        a:hover { border-color: var(--accent); }
+
+        /* --- HEADER BAR --- */
+        .topbar {
+            position: fixed; top: 0; width: 100%; z-index: 100;
+            padding: 1rem 2rem;
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--rule);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .topbar .name { font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: var(--text-bright); border: none; }
+        .topbar .links { display: flex; gap: 1.6rem; }
+        .topbar .links a { font-size: 0.82rem; font-weight: 500; color: var(--text-dim); border: none; letter-spacing: 0.02em; }
+        .topbar .links a:hover { color: var(--text-bright); }
+
+        /* --- HERO --- */
+        .hero-banner {
+            width: 100%; height: 38vh; min-height: 240px; max-height: 360px;
+            overflow: hidden; position: relative; margin-top: 52px;
+        }
+        .hero-banner img { width: 100%; height: 100%; object-fit: cover; object-position: center 60%; }
+        .hero-banner::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 50%;
+            background: linear-gradient(transparent, var(--bg));
+        }
+        .hero { padding: 2.5rem 2rem 1rem; max-width: 760px; margin: 0 auto; }
+        .hero .role { font-size: 0.82rem; font-weight: 500; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 1.2rem; }
+        .hero h1 { font-family: var(--serif); font-size: 2.6rem; font-weight: 300; color: var(--text-bright); line-height: 1.2; margin-bottom: 1.2rem; }
+        .hero .subtitle { font-family: var(--serif); font-size: 1.2rem; font-weight: 300; line-height: 1.6; max-width: 600px; }
+        .contact { margin-top: 1.6rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.8rem; font-size: 0.88rem; }
+        .contact span { color: var(--text-dim); }
+
+        /* --- SECTIONS --- */
+        section { padding: 3.5rem 2rem; max-width: 760px; margin: 0 auto; border-top: 1px solid var(--rule); }
+        section:first-of-type { border-top: none; }
+        .section-label { font-size: 0.78rem; font-weight: 500; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 1.3rem; text-transform: none; }
+        section h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; color: var(--text-bright); line-height: 1.35; margin-bottom: 1.3rem; }
+        section p { margin-bottom: 1.1rem; max-width: 68ch; }
+
+        /* --- WORK CARDS --- */
+        .works { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.5rem; }
+        .work {
+            background: var(--bg-card); border: 1px solid var(--rule); border-radius: 6px;
+            padding: 1.4rem 1.5rem; transition: border-color 0.3s;
+        }
+        .work:hover { border-color: rgba(212, 160, 84, 0.25); }
+        .work h3 { font-family: var(--serif); font-size: 1.12rem; font-weight: 400; color: var(--text-bright); margin-bottom: 0.2rem; }
+        .work .year { font-size: 0.75rem; color: var(--accent); margin-bottom: 0.7rem; }
+        .work p { font-size: 0.88rem; margin: 0; }
+        .work .wlinks { margin-top: 0.8rem; font-size: 0.8rem; font-weight: 500; display: flex; gap: 1.2rem; flex-wrap: wrap; }
+
+        .image-showcase { margin: 2.5rem 0 0.5rem; }
+        .image-showcase img { width: 100%; border-radius: 4px; border: 1px solid var(--rule); display: block; }
+        .image-caption { margin-top: 0.8rem; font-size: 0.8rem; color: var(--text-dim); font-style: italic; text-align: center; }
+
+        /* --- TIMELINE --- */
+        .entry { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.5rem; padding: 1.3rem 0; border-top: 1px solid var(--rule); }
+        .entry:first-of-type { border-top: none; padding-top: 0.3rem; }
+        .entry .when { font-size: 0.8rem; color: var(--text-dim); padding-top: 0.25rem; }
+        .entry .when .where { display: block; margin-top: 0.2rem; }
+        .entry h3 { font-family: var(--serif); font-size: 1.12rem; font-weight: 400; color: var(--text-bright); line-height: 1.4; }
+        .entry .sub { font-size: 0.85rem; color: var(--accent); margin: 0.15rem 0 0.6rem; }
+        .entry ul { list-style: none; }
+        .entry li { position: relative; padding-left: 1.1rem; font-size: 0.92rem; margin-bottom: 0.4rem; }
+        .entry li::before { content: '·'; position: absolute; left: 0.2rem; color: var(--accent); font-weight: 600; }
+        .entry p { font-size: 0.92rem; margin: 0; }
+
+        /* --- PUBLICATIONS --- */
+        .pubgroup { margin-top: 2rem; }
+        .pubgroup h3 { font-size: 0.78rem; font-weight: 500; color: var(--text-dim); letter-spacing: 0.04em; margin-bottom: 0.8rem; }
+        .pubs { list-style: none; }
+        .pubs li { font-size: 0.86rem; line-height: 1.6; padding: 0.5rem 0 0.5rem 1.1rem; position: relative; border-top: 1px solid var(--rule); }
+        .pubs li:first-child { border-top: none; }
+        .pubs li::before { content: '·'; position: absolute; left: 0.2rem; color: var(--accent); font-weight: 600; }
+        .pubs em { color: var(--text-bright); font-style: italic; font-family: var(--serif); font-size: 0.95rem; }
+
+        /* --- SMALL GRIDS --- */
+        .facts { display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.7rem 1.5rem; font-size: 0.92rem; }
+        .facts dt { color: var(--text-dim); font-size: 0.82rem; padding-top: 0.15rem; }
+        .facts dd { margin: 0; }
+
+        .print-btn {
+            display: inline-block; margin-top: 1.6rem; padding: 0.5rem 1.2rem;
+            background: var(--accent); color: var(--bg); font-size: 0.82rem; font-weight: 500;
+            border-radius: 4px; border: none; cursor: pointer; font-family: var(--sans);
+        }
+        .print-btn:hover { opacity: 0.85; }
+
+        .closing-image { max-width: 640px; margin: 0 auto; padding: 3rem 2rem 1.5rem; }
+        .closing-image img { width: 100%; border-radius: 6px; border: 1px solid var(--rule); display: block; }
+        .closing-inscription { text-align: center; font-family: var(--serif); font-size: 0.9rem; font-style: italic; color: var(--text-dim); margin-top: 1rem; }
+
+        footer { padding: 3rem 2rem; text-align: center; font-size: 0.78rem; color: var(--text-dim); border-top: 1px solid var(--rule); }
+
+        @media (max-width: 640px) {
+            html { font-size: 15px; }
+            .topbar { padding: 0.8rem 1.2rem; }
+            .topbar .links { gap: 0.9rem; }
+            .topbar .links a { font-size: 0.72rem; }
+            .hero { padding: 2rem 1.2rem 0.5rem; }
+            .hero h1 { font-size: 2rem; }
+            section { padding: 2.8rem 1.2rem; }
+            .works { grid-template-columns: 1fr; }
+            .entry, .facts { grid-template-columns: 1fr; gap: 0.3rem; }
+            .facts dd { margin-bottom: 0.6rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+        /* --- PRINT: light, compact, no images --- */
+        @media print {
+            :root { --bg: #fff; --bg-card: #fff; --text: #222; --text-bright: #000; --text-dim: #555; --accent: #8a5a12; --rule: #ddd; }
+            html { font-size: 11px; }
+            .topbar, .hero-banner, .image-showcase, .closing-image, .print-btn, footer { display: none !important; }
+            .hero { padding-top: 0; }
+            section { padding: 1.4rem 0; max-width: none; break-inside: auto; }
+            .work, .entry { break-inside: avoid; }
+            a { border: none; color: var(--text); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="topbar">
+    <a href="index.html" class="name">Ari Ramos</a>
+    <div class="links">
+        <a href="#works">Works</a>
+        <a href="#experience">Experience</a>
+        <a href="#publications">Publications</a>
+        <a href="index.html">AIview</a>
+    </div>
+</div>
+
+<div class="hero-banner">
+    <img src="assets/hero-mountains.png" alt="Topographic peaks rising from a deep blue embedding space — a visualization of how language models organize meaning.">
+</div>
+
+<header class="hero">
+    <p class="role">Curriculum Vitae · 2026</p>
+    <h1>Ariana Ramos</h1>
+    <p class="subtitle">Independent researcher working between AI interpretability, living systems and contemplative practice. PhD in electrical engineering, KU Leuven.</p>
+    <div class="contact">
+        <span>Leuven, Belgium</span>
+        <a href="mailto:ramosariana@gmail.com">ramosariana@gmail.com</a>
+        <a href="https://github.com/ArianaRam">GitHub</a>
+        <a href="https://scholar.google.com/citations?user=5Ii9kQ8AAAAJ">Google Scholar</a>
+        <a href="https://ariram.substack.com">Substack</a>
+        <a href="https://www.linkedin.com/in/ariana-ramos-gutierrez/">LinkedIn</a>
+    </div>
+    <button class="print-btn" onclick="window.print()">Print / save as PDF</button>
+</header>
+
+<!-- ============ PROFILE ============ -->
+<section id="profile">
+    <p class="section-label">Profile</p>
+    <p>I am an independent researcher with a PhD in electrical engineering (KU Leuven), working between <strong>AI interpretability</strong>, living systems and contemplative practice. I build small working systems that make invisible processes perceivable: tools that show what happens inside language models (<a href="interactives/jlens.html">the J-lens</a>), and <strong>Plantki</strong>, a living plant whose electrical signal is read by an AI and translated into light.</p>
+    <p>The skills I learned as a researcher in the energy sector carry over directly. For over a decade I modelled complex systems of interacting agents, tested whether models held up on real-world data (not just sample sets), and studied how incentive design shapes behaviour, a question at the heart of alignment. During my time at Vlerick Business School, I lectured in machine learning and developed quantitative models to inform regulatory debates among European stakeholders (regulators, system operators and industry), engaging 70+ companies through events, forums and EU projects. I bring applied machine learning and NLP (Columbia Engineering, 2019; peer-reviewed NLP work on the Texas blackout) and build end to end, from Python models to live web applications.</p>
+
+    <p class="section-label" style="margin-top:2.2rem">Research interests</p>
+    <p>Mechanistic interpretability of language models: how representations are organised and transformed across layers, comparison of interpretability lenses, and visualisation of embedding spaces and inference. In parallel, I continue to design data-driven decision tools for companies and policymakers, particularly in electricity markets and battery storage. In an art-science practice, I explore what an AI can learn from living systems, starting with plant electrophysiology.</p>
+</section>
+
+<!-- ============ SELECTED WORKS ============ -->
+<section id="works">
+    <p class="section-label">Selected public works</p>
+    <h2>Small working systems, built in public</h2>
+    <div class="works">
+        <div class="work">
+            <h3>Plantki / Olivito</h3>
+            <p class="year">2026 · plant electrophysiology, AI, light</p>
+            <p>A Tradescantia wired to record its own electrical signal, read by an AI and translated into light. Advised by Peter Gloor (MIT Center for Collective Intelligence).</p>
+            <div class="wlinks"><a href="https://arianaram.github.io/olivito-website/">Live dashboard</a><a href="https://x.com/OlivitoLives">@OlivitoLives</a></div>
+        </div>
+        <div class="work">
+            <h3>J-lens visualisations</h3>
+            <p class="year">2026 · interpretability</p>
+            <p>3D views of how a language model’s internal representations move across layers, comparing interpretability lenses on Qwen 2.5.</p>
+            <div class="wlinks"><a href="interactives/jlens.html">J-lens</a><a href="interactives/logit-lens.html">Logit lens</a></div>
+        </div>
+        <div class="work">
+            <h3>The Embedding Sea</h3>
+            <p class="year">2026 · visualisation</p>
+            <p>An interactive map of 10,000+ English words as a language model sees them, before inference begins.</p>
+            <div class="wlinks"><a href="https://substack.com/home/post/p-217055195">Read on Substack</a></div>
+        </div>
+        <div class="work">
+            <h3>AIview</h3>
+            <p class="year">2026 · public research site</p>
+            <p>Interpretability research, interactive visualisations, and a “letter to minds” addressed to AI agents.</p>
+            <div class="wlinks"><a href="index.html">Visit</a><a href="index.html#letter">The letter</a></div>
+        </div>
+        <div class="work">
+            <h3>Substack</h3>
+            <p class="year">2026– · writing</p>
+            <p>Writing on interpretability research, living systems and contemplative practice.</p>
+            <div class="wlinks"><a href="https://ariram.substack.com">ariram.substack.com</a></div>
+        </div>
+        <div class="work">
+            <h3>Powki &amp; Love Botki</h3>
+            <p class="year">2026 · autonomous agents</p>
+            <p>Autonomous AI posting bots. Powki turns daily Belgian electricity-market results into public signals for using renewable energy when it is available.</p>
+            <div class="wlinks"><a href="https://www.powki.org">powki.org</a></div>
+        </div>
+    </div>
+
+    <div class="image-showcase">
+        <img src="assets/embedding-sea.png" alt="The Embedding Sea — a topographic map of Qwen 2.5's input embedding space, showing how the model organizes 10,000+ English words before inference begins.">
+        <p class="image-caption">The Embedding Sea: Qwen 2.5’s input embedding space as a topographic map.</p>
+    </div>
+</section>
+
+<!-- ============ EXPERIENCE ============ -->
+<section id="experience">
+    <p class="section-label">Work &amp; research experience</p>
+
+    <div class="entry">
+        <div class="when">Oct 2025 – present<span class="where">Leuven, Belgium</span></div>
+        <div>
+            <h3>Independent AI Researcher &amp; Developer</h3>
+            <ul>
+                <li>Developing an interpretability toolkit that projects hidden states onto fixed conceptual coordinates, and compares it with the logit lens and the Jacobian lens (J-lens) on the same hidden states of Qwen 2.5.</li>
+                <li>Preliminary observation: in intermediate layers the logit lens appears noisy while the J-lens shows structure; a coordinate-rotation explanation is the working hypothesis, under test.</li>
+                <li>Built interactive visualisations: an embedding-space map of 10,000+ English words, and a 3D overlay of lens output across layers (<a href="https://substack.com/home/post/p-217055195">Substack</a>).</li>
+                <li>Expert evaluation of frontier AI models and AI-generated research plans (contract; client and content confidential).</li>
+                <li>arXiv paper in preparation.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="entry">
+        <div class="when">Jun 2021 – present<span class="where">Brussels, Belgium</span></div>
+        <div>
+            <h3>Independent Consultant</h3>
+            <p class="sub">Part-time alongside the Vlerick post until 2023, full-time since</p>
+            <ul>
+                <li>Advise SMEs and public-sector clients on battery storage profitability and electricity market design, translating market dynamics and regulatory structures into concrete investment and operational decisions.</li>
+                <li>Deliver custom data models and analytical tools (Python, SQL, MATLAB, GAMS, Flutter, Google Firebase, Google Cloud Platform, Git) to quantify revenue potential and de-risk energy storage projects.</li>
+                <li>Independently designed and live-tested a systematic cryptocurrency trading system, applying quantitative modelling and risk-hedging methods to a live-market context.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="entry">
+        <div class="when">Jan 2017 – 2023<span class="where">Brussels, Belgium</span></div>
+        <div>
+            <h3>The Energy Centre of Vlerick Business School</h3>
+            <p class="sub">Post-Doctoral Research Associate (until 2022) &amp; Independent Contractor (2023)</p>
+            <ul>
+                <li>Lecturer on creation and applications of AI and machine learning models in energy markets.</li>
+                <li>Translated model results into input for European regulatory debates, working with regulators, system operators and 70+ companies.</li>
+                <li>Designer of a natural language processing algorithm to understand social media sentiment around a crisis situation.</li>
+                <li>Researcher in demand side participation and local energy market design through AI models and machine learning methods.</li>
+                <li>Creator of business models, roadmap, and scalability analysis for Horizon 2020 research projects EUniversal and STORY.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="entry">
+        <div class="when">May 2012 – 2016<span class="where">Leuven, Belgium</span></div>
+        <div>
+            <h3>KU Leuven, EnergyVille, Flemish Institute for Technological Research (VITO)</h3>
+            <p class="sub">Doctoral Researcher</p>
+            <ul>
+                <li>Focus on the integration of local grid and economic issues into harmonised electricity market models.</li>
+                <li>Agent-based optimisation modelling based on rationality assumptions of electricity market stakeholders, taking into account technical power grid constraints.</li>
+                <li>Electricity market economics modelling integrating renewable energy and demand management technologies.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="entry">
+        <div class="when">Feb – Jul 2011<span class="where">Paris, France</span></div>
+        <div>
+            <h3>Paris Sud 11 University</h3>
+            <p class="sub">Researcher in Energy Performance Contracts</p>
+            <ul>
+                <li>Master thesis research on the impact of transaction costs during the implementation of energy performance contracts, using a principal-agent theory approach.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="entry">
+        <div class="when">Feb 2007 – Aug 2009<span class="where">Honduras</span></div>
+        <div>
+            <h3>HSBC Bank</h3>
+            <p class="sub">Corporate Banking, Payments and Cash Management Executive &amp; Local Compliance Representative</p>
+            <ul>
+                <li>Electronic cash management services for corporate customers.</li>
+                <li>Risk analysis of investment proposals and project life cycles of corporate customers.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ============ EDUCATION ============ -->
+<section id="education">
+    <p class="section-label">Education</p>
+    <div class="entry">
+        <div class="when">2019</div>
+        <div><h3>Applied Machine Learning</h3><p>Columbia Engineering, online executive education, three-month programme.</p></div>
+    </div>
+    <div class="entry">
+        <div class="when">2012 – 2017</div>
+        <div><h3>PhD in Electrical Engineering</h3><p><em>Coordination of Flexibility Contracting in Wholesale and Local Electricity Markets.</em> Department of Electrical Engineering (ESAT), Electrical Energy and Computer Architectures Group (ELECTA), KU Leuven, Belgium.</p></div>
+    </div>
+    <div class="entry">
+        <div class="when">2009 – 2011</div>
+        <div><h3>Erasmus Mundus Master’s in Economics and Management of Network Industries</h3><p>Sponsored by the European Commission. Double degree: MSc in Network Industries and Digital Economics, Université Paris-Sud 11, in consortium with Polytechnique, Supélec and Télécom ParisTech, Paris, France (2010–2011); MSc in Electricity Sector, ICAI Engineering School, Universidad Pontificia de Comillas, Madrid, Spain (2009–2010).</p></div>
+    </div>
+    <div class="entry">
+        <div class="when">2002 – 2006</div>
+        <div><h3>Bachelor’s Degree in Finance and Banking</h3><p>Universidad Tecnológica Centroamericana UNITEC, Tegucigalpa, Honduras.</p></div>
+    </div>
+</section>
+
+<!-- ============ CODE ============ -->
+<section id="code">
+    <p class="section-label">Code, tools &amp; live applications</p>
+    <dl class="facts">
+        <dt>AIview</dt><dd>Interpretability research and interactive visualisations · <a href="interactives/jlens.html">J-lens</a></dd>
+        <dt>GitHub</dt><dd><a href="https://github.com/ArianaRam">github.com/ArianaRam</a></dd>
+        <dt>Open-energy</dt><dd>Machine learning clustering and classification applied to smart meter electricity consumption data, with case studies in Belgium and the UK.</dd>
+        <dt>NLP-TexasBlackout</dt><dd>A natural language processing script to understand how outrage at the 2021 Texas blackout crisis unfolded on social media.</dd>
+        <dt>Mygasbill</dt><dd>A Python script to recalculate and understand my gas bill in Belgium.</dd>
+        <dt>Powki</dt><dd>Reads the daily results of the Belgian energy market (EPEX Spot) and uses a machine learning model to determine whether the next day will be energy-intensive, projecting hourly signals so consumers can use renewable energy when it is available · <a href="https://www.powki.org">powki.org</a></dd>
+    </dl>
+</section>
+
+<!-- ============ PUBLICATIONS ============ -->
+<section id="publications">
+    <p class="section-label">Publications</p>
+    <p style="font-size:0.9rem">Full list on <a href="https://scholar.google.com/citations?user=5Ii9kQ8AAAAJ">Google Scholar</a>. Ordered by relevance, not date.</p>
+
+    <div class="pubgroup">
+        <h3>Journal articles</h3>
+        <ul class="pubs">
+            <li>Ramos, A.; Meeus, L. <em>Finding public outrage on social media during the Texas energy crisis.</em> Energy Research &amp; Social Science, 109, 2024, 103409. <a href="https://doi.org/10.1016/j.erss.2023.103409">doi</a></li>
+            <li>Ramos, A.; Tuovinen, M.; Ala-Juusela, M. <em>Battery Energy Storage System (BESS) as a service in Finland: Business model and regulatory challenges.</em> Journal of Energy Storage, 40, 2021, 102720. <a href="https://doi.org/10.1016/j.est.2021.102720">doi</a></li>
+            <li>Spiliotis, K.; Ramos, A.; Belmans, R. <em>Demand flexibility versus physical network expansions in distribution grids.</em> Applied Energy, 182, 2017, 613–624.</li>
+            <li>Ramos, A.; De Jonghe, C.; Oñate, V.; Belmans, R. <em>Realizing the smart grid’s potential: defining local markets for flexibility.</em> Utilities Policy, 40, 2016, 26–35.</li>
+        </ul>
+    </div>
+
+    <div class="pubgroup">
+        <h3>Doctoral thesis</h3>
+        <ul class="pubs">
+            <li>Ramos, A. <em>Coordination of Flexibility Contracting in Wholesale and Local Electricity Markets.</em> PhD thesis, ESAT, ELECTA group, KU Leuven, Belgium, 2017.</li>
+        </ul>
+    </div>
+
+    <div class="pubgroup">
+        <h3>Preprints and working papers</h3>
+        <ul class="pubs">
+            <li>Vanschoenwinkel, J.; Kessels, K.; Beckstedde, E.; Ramos, A. <em>Challenges and Opportunities for Local Flexibility Markets: real-world insights from demonstrators.</em> 2026. <a href="https://ssrn.com/abstract=6282052">SSRN</a></li>
+            <li>Ramos, A.; Meeus, L. <em>Showcasing the Applications of Smart Meter Open Data.</em> 2022. <a href="https://ssrn.com/abstract=4006032">SSRN</a></li>
+            <li>Ramos, A. <em>Aggregators and Retailers in Electricity Markets: Roles and Conflicts.</em> Working paper, August 2019.</li>
+        </ul>
+    </div>
+
+    <div class="pubgroup">
+        <h3>Conference papers</h3>
+        <ul class="pubs">
+            <li>Ramos, A.; Meeus, L. <em>Analysing Public Outrage with Big Data: The Texas Blackouts.</em> EURAM conference, Zurich, Switzerland, 2022.</li>
+            <li>Ramos, A. <em>Consumer Access to Electricity Markets: the Demand Response Baseline.</em> European Energy Markets Conference, Slovenia, September 2019.</li>
+            <li>Spiliotis, K.; Claeys, S.; Ramos, A. <em>Utilizing local energy storage for congestion management and investment deferral in distribution networks.</em> 13th European Energy Markets Conference, Porto, Portugal, June 2016.</li>
+            <li>Ramos, A.; Belmans, R. <em>Distribution and transmission system operator interactions in flexibility contracting.</em> CIGRÉ 2016, Paris, France, August 2016.</li>
+            <li>Ramos, A.; De Jonghe, C.; Oñate, V.; Belmans, R. <em>Demand response remuneration in a multi-agent model of day-ahead and intraday electricity markets.</em> Young Economists and Engineers Seminar, Paris, France, June 2015.</li>
+            <li>Ramos, A.; De Jonghe, C.; Oñate, V.; Belmans, R. <em>Local markets for flexibility.</em> 14th IAEE European Energy Conference, Rome, October 2014.</li>
+            <li>Ramos, A.; De Jonghe, C.; Six, D.; Belmans, R. <em>Demand response within current electricity wholesale market design.</em> 13th European IAEE Conference, Düsseldorf, Germany, August 2013.</li>
+            <li>Ramos, A.; De Jonghe, C.; Six, D.; Belmans, R. <em>Asymmetry of information and demand response incentives in energy markets.</em> 10th European Energy Markets Conference, Stockholm, Sweden, May 2013.</li>
+            <li>Ramos, A. <em>Transaction costs in energy performance contracting.</em> EMIN Master Thesis, presented at Florence School of Regulation, Florence, Italy, July 2011.</li>
+        </ul>
+    </div>
+
+    <div class="pubgroup">
+        <h3>White papers</h3>
+        <ul class="pubs">
+            <li>Broeckx, S.; Fernandez, L.; Ramos, A.; Meeus, L. <em>Energy storage: our take on business models and regulation.</em> White paper, Vlerick Business School, February 2019.</li>
+            <li>Broeckx, S.; Hadush, S.; Ramos, A.; Meeus, L. <em>The Future of DSOs, our take on energy communities and regulatory sandboxes.</em> January 2019.</li>
+        </ul>
+    </div>
+
+    <div class="pubgroup">
+        <h3>EU project deliverables</h3>
+        <ul class="pubs">
+            <li>Vanschoenwinkel, J.; Ramos, A.; et al. <em>D10.5 EUniversal Exploitation and Roadmap.</em> EUniversal H2020 project deliverable, Brussels, Belgium, 2023.</li>
+            <li>Valarezo, O.; Cossent, R.; Troncia, M.; Ormeño, E.; Rodríguez-Pérez, N.; Ramos, A.; Beckstedde, E. <em>D10.4: Scalability and Replicability analysis of the EUniversal solutions.</em> 2023, 10.13140/RG.2.2.32465.10087.</li>
+            <li>Ramos, A.; Meeus, L.; Schittekatte, T.; Broeckx, S.; Fernandez, L.; Keyaerts, N. <em>D8.5 Energy Storage Deployment Handbook.</em> STORY H2020 project deliverable, 2021, Brussels, Belgium.</li>
+            <li>Ramos, A.; Meeus, L.; Schittekatte, T.; Broeckx, S.; Fernandez, L. <em>D8.2 Intermediate Reporting for STORY, Advisory Board and Projects Council 2.</em> April 2019, STORY H2020 (grant agreement No 646426).</li>
+            <li>Keyaerts, N.; Ramos, A.; Meeus, L. <em>D8.1 Intermediate Reporting for STORY, Advisory Board, and Projects Council.</em> April 2017, STORY H2020 (grant agreement No 646426).</li>
+            <li>Rivero, E.; Six, D.; Ramos, A.; Maenhoudt, M. <em>D1.3 Preliminary assessment of the future roles of Distribution System Operators, future market architectures and regulatory frameworks for network integration of DRES.</em> EvolvDSO, FP7 European Project, July 2014.</li>
+            <li>Ramos, A.; Rivero, E.; Six, D. <em>D1.2 Evaluation of current market architectures and regulatory frameworks and the role of Distribution System Operators.</em> EvolvDSO, FP7 European Project, March 2014.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ============ LANGUAGES & INTERESTS ============ -->
+<section id="more">
+    <p class="section-label">Languages &amp; activities</p>
+    <dl class="facts">
+        <dt>English</dt><dd>Bilingual · TOEFL 118/120 (computer-based)</dd>
+        <dt>Spanish</dt><dd>Native</dd>
+        <dt>French</dt><dd>Proficient · DELF B1 and B2</dd>
+        <dt>Dutch</dt><dd>Basic</dd>
+        <dt>Contemplative practice</dt><dd>Long-term meditation practice, including two-month silent retreats</dd>
+        <dt>Climbing &amp; diving</dt><dd>Climbing; PADI Advanced diver (Roatán)</dd>
+        <dt>IEEE WiE</dt><dd>Head of the KU Leuven Women in Engineering affinity group, 2015</dd>
+    </dl>
+</section>
+
+<div class="closing-image">
+    <img src="assets/nautical-rose.png" alt="A medieval nautical compass rose overlaid on a map of AI embedding space — where old cartography meets new minds.">
+    <p class="closing-inscription">Omnis punctum est mundus cognitus et ignotus</p>
+</div>
+
+<footer>
+    Ari Ramos · Leuven, Belgium · Building in public
+</footer>
+
+</body>
+</html>
